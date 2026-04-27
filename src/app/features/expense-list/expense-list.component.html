@@ -1,0 +1,35 @@
+<div class="w-full border rounded-lg">
+  <!-- Header -->
+  <div
+    class="grid grid-cols-5 text-[0.85rem] bg-gray-200 font-semibold text-gray-700"
+  >
+    <div class="px-4 py-2">Date</div>
+    <div class="px-4 py-2">Category</div>
+    <div class="px-4 py-2">Amount</div>
+    <div class="px-4 py-2">Description</div>
+    <div class="px-4 py-2">Action</div>
+  </div>
+
+  <!-- Rows -->
+  <div
+    *ngFor="let e of expenses"
+    class="grid grid-cols-5 border-t text-[0.85rem] items-center"
+  >
+    <div class="px-4 py-2 text-gray-600">{{ e.date }}</div>
+    <div class="px-4 py-2 text-gray-800">{{ e.category }}</div>
+    <div class="px-4 py-2 font-medium text-indigo-700">₹{{ e.amount }}</div>
+    <div class="px-4 py-2 text-gray-500">
+      {{ e.description || "No description" }}
+    </div>
+    <div class="mx-2">
+      <button
+        mat-raised-button
+        color="warn"
+        class="!bg-red-500 !text-white rounded-lg px-3 py-1 shadow-md hover:!bg-red-600 transition"
+        (click)="deleteExpense(e.id!)"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
